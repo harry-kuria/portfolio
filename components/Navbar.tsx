@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 
 interface NavbarProps {
   currentSection?: string;
@@ -15,11 +16,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSection = 'home' }) => {
     return currentSection || 'home';
   });
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 16);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -30,25 +39,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSection = 'home' }) => {
       return;
     }
 
-    const sections = ['home', 'about', 'skills', 'experience', 'projects'];
+    const sections = ['home', 'projects', 'experience', 'skills', 'about'];
 
     const handleScrollSpy = () => {
-      // If near the very top of the page
       if (window.scrollY < 180) {
         setActiveSection('home');
         return;
       }
 
-      const scrollPosition = window.scrollY + 160;
+      const scrollPosition = window.scrollY + 180;
       for (let i = sections.length - 1; i >= 1; i--) {
         const sectionId = sections[i];
         const el = document.getElementById(sectionId);
-        if (el) {
-          const top = el.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(sectionId);
-            return;
-          }
+        if (el && scrollPosition >= el.offsetTop) {
+          setActiveSection(sectionId);
+          return;
         }
       }
     };
@@ -59,11 +64,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSection = 'home' }) => {
   }, [currentSection]);
 
   const navLinks = [
-    { name: 'Home', href: '/', id: 'home' },
-    { name: 'About', href: '#about', id: 'about' },
-    { name: 'Skills', href: '#skills', id: 'skills' },
-    { name: 'Experience', href: '#experience', id: 'experience' },
     { name: 'Projects', href: '#projects', id: 'projects' },
+    { name: 'Experience', href: '#experience', id: 'experience' },
+    { name: 'Skills', href: '#skills', id: 'skills' },
+    { name: 'About', href: '#about', id: 'about' },
     { name: 'Blog', href: '/blog', id: 'blog' },
   ];
 
@@ -94,7 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSection = 'home' }) => {
       const element = document.getElementById(targetId);
       if (element) {
         setIsOpen(false);
-        const navHeight = 90;
+        const navHeight = 84;
         const elementPosition = element.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - navHeight;
 
@@ -107,16 +111,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSection = 'home' }) => {
   };
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         scrolled
-          ? 'bg-white/90 backdrop-blur-xl border-b border-purple-100/70 shadow-sm shadow-purple-500/5 py-3'
-          : 'bg-white/70 backdrop-blur-md py-5'
+          ? 'bg-white/90 backdrop-blur-2xl border-b border-slate-200/75 shadow-[0_8px_30px_rgba(15,23,42,0.04)] py-3.5'
+          : 'bg-white/75 backdrop-blur-xl py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
+        <div className="flex items-center justify-between gap-8">
+          {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="/"
             onClick={(e) => {
@@ -129,18 +133,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSection = 'home' }) => {
                 setIsOpen(false);
               }
             }}
-            className="flex items-center space-x-2 group cursor-pointer select-none"
+            className="text-lg sm:text-xl font-black italic tracking-tight text-slate-900 font-lemonmilk hover:text-purple-700 transition-colors whitespace-nowrap shrink-0"
           >
-            <span className="text-xl sm:text-2xl font-black text-purple-600 tracking-tighter">
-              &lt;/&gt;
-            </span>
-            <span className="text-xl sm:text-2xl font-black italic tracking-tight text-slate-900 font-lemonmilk group-hover:text-purple-700 transition-colors">
-              HARRISON KURIA
-            </span>
+            HARRISON KURIA
           </a>
 
-          {/* Desktop Navigation Links - Modern interactive buttons */}
-          <div className="hidden md:flex items-center gap-1.5 lg:gap-2">
+          {/* Zone 2: Clean Typographic Navigation with Gliding Spring Indicator */}
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-7 lg:gap-8">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -149,41 +148,44 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSection = 'home' }) => {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-3.5 py-1.5 lg:px-4 lg:py-2 rounded-full text-xs lg:text-sm font-semibold transition-all duration-200 active:scale-95 select-none ${
+                  className={`relative py-1.5 text-sm font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'bg-purple-600 text-white border border-purple-600 shadow-sm shadow-purple-500/30'
-                      : 'bg-slate-100 hover:bg-purple-50 text-slate-700 hover:text-purple-700 border border-slate-200/90 hover:border-purple-300 hover:shadow-xs'
+                      ? 'text-purple-700'
+                      : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                    )}
-                    <span>{link.name}</span>
-                  </span>
+                  {link.name}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-purple-600"
+                    />
+                  )}
                 </a>
               );
             })}
-          </div>
+          </nav>
 
-          {/* Right Action Button */}
-          <div className="hidden md:flex items-center">
+          {/* Zone 3: Single Primary Action */}
+          <div className="hidden md:flex items-center shrink-0">
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="group px-6 lg:px-7 py-2.5 lg:py-3 rounded-full bg-purple-600 hover:bg-purple-700 active:scale-95 text-white text-xs lg:text-sm font-semibold shadow-md shadow-purple-500/25 hover:shadow-lg hover:shadow-purple-500/35 hover:-translate-y-0.5 transition-all flex items-center space-x-2 select-none"
+              className="group px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 hover:-translate-y-0.5 hover:shadow-md hover:shadow-purple-600/20 active:scale-[0.98] text-white text-sm font-semibold transition-all duration-200 flex items-center gap-2 whitespace-nowrap shrink-0"
             >
               <span>Let's Talk</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
             </a>
           </div>
 
           {/* Mobile Menu Toggle */}
           <div className="md:hidden flex items-center">
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle navigation menu"
-              className="p-2 rounded-xl text-slate-700 hover:text-purple-600 hover:bg-purple-50 transition-colors"
+              className="p-2.5 rounded-xl text-slate-700 hover:text-purple-700 hover:bg-purple-50 transition-colors cursor-pointer"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -191,52 +193,57 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSection = 'home' }) => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {isOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-2xl border-b border-purple-100 px-6 py-6 space-y-4 shadow-xl">
-          <div className="flex flex-col space-y-2.5">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`w-full px-4 py-3 rounded-xl text-sm font-semibold transition-all active:scale-98 flex items-center justify-between ${
-                    isActive
-                      ? 'bg-purple-600 text-white border border-purple-600 shadow-sm shadow-purple-500/20'
-                      : 'bg-slate-100 hover:bg-purple-50 text-slate-700 hover:text-purple-700 border border-slate-200/90 hover:border-purple-300'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    {isActive && (
-                      <span className="w-2 h-2 rounded-full bg-white" />
-                    )}
+      {/* Hardware-accelerated Scroll Progress Hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-purple-600 via-violet-500 to-sky-500 origin-left pointer-events-none"
+      />
+
+      {/* Animated Mobile Drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden bg-white/98 backdrop-blur-2xl border-b border-slate-200 px-6 py-5 space-y-4 shadow-xl"
+          >
+            <div className="flex flex-col space-y-1">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`w-full px-3 py-3 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between ${
+                      isActive
+                        ? 'bg-purple-50 text-purple-700'
+                        : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950'
+                    }`}
+                  >
                     <span>{link.name}</span>
-                  </span>
-                  {isActive && (
-                    <span className="text-[11px] font-bold text-white uppercase tracking-wider bg-purple-700/80 px-2 py-0.5 rounded-full">
-                      Active
-                    </span>
-                  )}
-                </a>
-              );
-            })}
-          </div>
-          <div className="pt-2">
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
-              className="w-full py-3.5 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-98 text-white text-sm font-semibold shadow-md shadow-purple-500/20 flex items-center justify-center space-x-2 transition-all"
-            >
-              <span>Let's Talk</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      )}
-    </nav>
+                  </a>
+                );
+              })}
+            </div>
+            <div className="pt-2 border-t border-slate-100">
+              <a
+                href="#contact"
+                onClick={(e) => handleNavClick(e, '#contact')}
+                className="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>Let's Talk</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 

@@ -6,29 +6,44 @@ interface StatsProps {
 
 export const Stats: React.FC<StatsProps> = ({ className = '' }) => {
   const stats = [
-    { value: '5+', label: 'Years Experience' },
-    { value: '20+', label: 'Projects Delivered' },
-    { value: '100%', label: 'Passion for Building' },
+    {
+      value: '5+ yrs',
+      label: 'Production Engineering',
+      detail: 'Mobile & backend systems',
+    },
+    {
+      value: '<0.1%',
+      label: '2G/3G Sync Failure Rate',
+      detail: 'Cut from 40% via Go + Protobuf',
+    },
+    {
+      value: 'iOS · Android',
+      label: 'Flutter & Native Kotlin',
+      detail: 'Cross-platform & Platform Channels',
+    },
+    {
+      value: '3 Published',
+      label: 'Play · Maven · Marketplace',
+      detail: 'BomaPay, SpotX SDK & FlutCheck',
+    },
   ];
 
   return (
     <div
-      className={`flex flex-wrap items-center gap-6 sm:gap-10 pt-8 border-t border-slate-200/80 ${className}`}
+      className={`grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pt-8 border-t border-slate-200/80 ${className}`}
     >
-      {stats.map((stat, idx) => (
-        <React.Fragment key={stat.label}>
-          <div className="flex flex-col">
-            <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
-              {stat.value}
-            </span>
-            <span className="text-xs sm:text-sm font-medium text-slate-500 uppercase tracking-wide mt-1">
-              {stat.label}
-            </span>
-          </div>
-          {idx < stats.length - 1 && (
-            <div className="hidden sm:block h-10 w-px bg-slate-200/90 self-center" />
-          )}
-        </React.Fragment>
+      {stats.map((stat) => (
+        <div key={stat.label} className="flex flex-col">
+          <span className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight font-sans tabular-nums">
+            {stat.value}
+          </span>
+          <span className="text-xs sm:text-sm font-semibold text-slate-800 mt-1">
+            {stat.label}
+          </span>
+          <span className="text-xs text-slate-500 mt-0.5 leading-snug">
+            {stat.detail}
+          </span>
+        </div>
       ))}
     </div>
   );

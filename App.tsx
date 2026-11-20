@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Home from './pages/Home';
 import BlogPage from './pages/BlogPage';
 
@@ -26,7 +27,7 @@ const App: React.FC = () => {
     const handleLocationChange = () => {
       const path = window.location.pathname;
       setCurrentPath(path);
-      
+
       // If navigating to home with a hash, scroll to section after a brief delay
       if (path === '/' && window.location.hash) {
         setTimeout(() => {
@@ -45,13 +46,8 @@ const App: React.FC = () => {
       }
     };
 
-    // Listen for popstate (back/forward buttons)
     window.addEventListener('popstate', handleLocationChange);
-    
-    // Check path on mount
     handleLocationChange();
-    
-    // Also listen for hash changes
     window.addEventListener('hashchange', handleLocationChange);
 
     return () => {
@@ -60,12 +56,13 @@ const App: React.FC = () => {
     };
   }, []);
 
-  // Route based on current path
-  if (currentPath === '/blog' || currentPath === '/blog/') {
-    return <BlogPage />;
-  }
+  const isBlog = currentPath === '/blog' || currentPath === '/blog/';
 
-  return <Home />;
+  return (
+    <MotionConfig reducedMotion="user">
+      {isBlog ? <BlogPage /> : <Home />}
+    </MotionConfig>
+  );
 };
 
 export default App;

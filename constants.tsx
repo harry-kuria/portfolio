@@ -10,31 +10,68 @@ import { Experience, Project, SkillCategory } from './types';
 export const PERSONAL_INFO = {
   name: "Harrison Thiong'o Kuria",
   firstName: "Harrison",
-  title: "Go & Mobile Systems Architect",
+  title: "Mobile (Flutter & Kotlin) & Go Backend Engineer",
   location: "Nairobi, Kenya",
   email: "harrisonkuria254@gmail.com",
   phone: "+254712311209",
   linkedin: "https://linkedin.com/in/harrison-kuria",
   github: "https://github.com/harry-kuria",
-  summary: "Software Engineer with 5+ years of experience building production-grade backend services using Go and mobile platforms. Expert in React JS for high-performance web interfaces. Specializing in distributed systems, microservices, and offline-first mobile architectures."
+  summary:
+    "Software Engineer with 5+ years of experience shipping Android & iOS mobile applications (Flutter & native Kotlin) backed by high-concurrency Go microservices. Specialized in offline-first sync, native platform bridges, and low-latency financial & health systems."
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    category: "Backend Engineering",
-    skills: ["Go (Golang)", "Microservices", "gRPC / Protobuf", "PostgreSQL", "Redis", "Distributed Systems"]
+    category: "Mobile (Android & iOS)",
+    summary:
+      "End-to-end delivery across Flutter (Android & iOS) and native Android (Kotlin & Jetpack Compose), including Platform Channels for hardware/SDK access and offline-first sync.",
+    skills: [
+      "Flutter & Dart (Android / iOS)",
+      "Kotlin & Jetpack Compose",
+      "Platform Channels & Native SDKs",
+      "Offline-First Sync (Room / SQLite)",
+      "BLoC / Riverpod / Coroutines & Flow",
+      "App Store & Google Play Releases"
+    ]
   },
   {
-    category: "Mobile Systems",
-    skills: ["Android (Kotlin)", "Jetpack Compose", "Offline-First Sync", "SDK Development", "Dependency Injection"]
+    category: "Backend Engineering (Go)",
+    summary:
+      "Designing fault-tolerant, concurrent Go services handling real-time payments, idempotent financial ledgers, Protobuf synchronization, and sub-50ms relational queries.",
+    skills: [
+      "Go (Golang) & Goroutines",
+      "gRPC / Protobuf & REST APIs",
+      "Microservices & Idempotent Ledgers",
+      "PostgreSQL & Query Optimization",
+      "Redis & Async Workers",
+      "Distributed Systems & Locking"
+    ]
   },
   {
-    category: "Modern Web",
-    skills: ["React JS", "TypeScript", "Tailwind CSS", "Redux / Zustand", "Next.js", "Vite"]
+    category: "Cloud & Release Ops",
+    summary:
+      "Automated mobile and backend delivery pipelines from code signing and TestFlight/Play Console tracks to containerized Go deployments.",
+    skills: [
+      "Docker & Kubernetes",
+      "GitHub Actions & Fastlane CI/CD",
+      "TestFlight & Play Console Tracks",
+      "AWS & Firebase",
+      "Unit & Integration Testing",
+      "Maven Central Publishing (GPG)"
+    ]
   },
   {
-    category: "DevOps & Cloud",
-    skills: ["Docker", "Kubernetes", "CI/CD (GitHub Actions)", "AWS", "Firebase", "Unit Testing"]
+    category: "Web & Product Systems",
+    summary:
+      "Building companion admin dashboards, clinical portals, and responsive web interfaces with strict RBAC and real-time API integration.",
+    skills: [
+      "React & TypeScript",
+      "Next.js & Vite",
+      "Tailwind CSS",
+      "Redux / Zustand",
+      "OAuth2 & RBAC Security",
+      "OpenAPI & System Design"
+    ]
   }
 ];
 
@@ -45,48 +82,50 @@ export const EXPERIENCES: Experience[] = [
     period: "Dec 2025 – Present",
     location: "Nairobi, Kenya",
     type: "Full-time",
+    stack: ["Kotlin", "Jetpack Compose", "Fintech APIs", "Clean Architecture"],
     description: [
-      "Architecting native Android applications using Kotlin and Jetpack Compose.",
-      "Optimizing complex data flows and backend integrations for financial systems.",
-      "Mentoring junior devs and driving high standards in code quality."
+      "Architecting production native Android banking and financial applications using Kotlin, Jetpack Compose, and unidirectional state flows.",
+      "Optimizing complex multi-step transaction flows and secure backend API integrations for high-volume financial systems.",
+      "Mentoring engineers through architecture reviews, modularization standards, and automated testing practices."
     ]
   },
   {
     company: "Terra Softworks",
-    role: "Senior Android Engineer",
+    role: "Senior Android & Go Systems Engineer",
     period: "Jun 2024 – Dec 2025",
     location: "Nairobi, Kenya",
     type: "Full-time",
+    stack: ["Kotlin", "Go (Golang)", "Protobuf", "Room DB", "NFC"],
     description: [
-      "Led Wallet as a Service (WaaS) mobile architecture with offline-first design using Kotlin & Room DB.",
-      "Engineered high-performance sync microservice in Go to handle asynchronous data reconciliation.",
-      "Architected bidirectional delta synchronization using Protobuf, reducing transaction failure rates from 40% to <0.1% in low-bandwidth 2G/3G zones.",
-      "Implemented hardware NFC integration for contactless point-of-sale transactions.",
-      "Built resilient background workers to manage conflict resolution and offline transaction queues."
+      "Led Wallet-as-a-Service (WaaS) mobile architecture with offline-first persistence using Kotlin, Room DB, and deterministic conflict queues.",
+      "Engineered a high-concurrency Go sync microservice handling asynchronous data reconciliation across distributed edge devices.",
+      "Architected bidirectional delta synchronization over Protobuf, cutting transaction failure rates from 40% to <0.1% across unreliable 2G/3G networks.",
+      "Implemented native hardware NFC integration for contactless point-of-sale transactions and resilient background retry workers."
     ]
   },
   {
     company: "Clinix-Plus",
-    role: "Software Engineer (Go, React JS)",
-    period: "Mar 2023 - Jul 2024",
+    role: "Software Engineer (Go, React)",
+    period: "Mar 2023 – Jul 2024",
     location: "Nairobi, Kenya",
     type: "Full-time",
+    stack: ["Go (Golang)", "PostgreSQL", "REST APIs", "React", "RBAC"],
     description: [
-      "Developed scalable REST APIs in Go for health-tech solutions.",
-      "Architected secure, compliant medical data storage systems.",
-      "Optimized database queries for millisecond response times",
-      "Designed and maintained Clinix-plus UI"
+      "Developed scalable Go REST APIs powering end-to-end hospital workflows from patient registration and triage to pharmacy and billing.",
+      "Architected secure medical data storage with granular Role-Based Access Control (RBAC) and automated M-Pesa payment reconciliation.",
+      "Tuned PostgreSQL schemas and indexes to sustain millisecond query response times under concurrent clinical load."
     ]
   },
   {
     company: "Afiagate",
-    role: "Mobile & Backend Engineer",
+    role: "Mobile & Go Backend Engineer",
     period: "Jan 2023 – Jul 2024",
     location: "Nairobi, Kenya",
-    type: "Full-time",
+    type: "Contract",
+    stack: ["Flutter", "Android", "Go (Golang)", "OAuth2"],
     description: [
-      "End-to-end development of mobile apps and Go-based backends.",
-      "Implemented seamless OAuth2 authentication flows."
+      "Delivered cross-platform mobile experiences and Go backend services end-to-end for healthcare access workflows.",
+      "Implemented secure OAuth2 authentication flows, token refresh pipelines, and API gateways connecting mobile clients to backend services."
     ]
   }
 ];
@@ -94,114 +133,341 @@ export const EXPERIENCES: Experience[] = [
 export const PROJECTS: Project[] = [
   {
     title: "BomaPay",
-    description: "Full-stack Android fintech & proptech platform powered by a high-concurrency Go backend and native Kotlin client, enabling tenants to pay rent flexibly in micro-installments ('in bits') with real-time transaction feasibility, M-Pesa Daraja STK Push, and roommate bill splitting.",
-    tags: ["Go", "Kotlin", "Android", "M-Pesa Daraja", "Rent in Bits", "STK Push", "Fintech", "Google Play"],
+    platform: "Android (Kotlin) · Go Backend · Live on Google Play",
+    categories: ["kotlin", "go"],
+    description:
+      "Full-stack fintech & proptech platform powered by a high-concurrency Go backend and native Kotlin client. Enables tenants to pay rent flexibly in micro-installments ('in bits') with M-Pesa Daraja STK Push, idempotent ledgers, and roommate bill splitting.",
+    tags: ["Go", "Kotlin", "Jetpack Compose", "M-Pesa Daraja", "PostgreSQL", "Room DB"],
     link: "https://play.google.com/store/apps/details?id=com.bomapay.app",
     playStore: "https://play.google.com/store/apps/details?id=com.bomapay.app",
     image: bomaImage,
     details: [
-      "High-Performance Go Backend: Built a concurrent Go microservice orchestrating Safaricom M-Pesa Daraja STK Push triggers, asynchronous webhook callbacks, and idempotent ledger transactions.",
-      "Flexible 'Pay in Bits' Engine: Empowers tenants to break lump-sum monthly rent into manageable micro-payments as cash flows in.",
-      "Real-Time Transaction Feasibility: Instant M-Pesa STK Push verification showing cumulative progress toward monthly rent targets and verified digital receipts.",
-      "Native Android Architecture: Engineered with Kotlin, Jetpack Compose, Coroutines, and Flow for responsive, 60fps UI.",
-      "Smart Roommate Bill Splitting: Multi-party shared expense division for utilities (electricity, water, Wi-Fi) with automated ledgers.",
-      "Live Production App: Published and maintained on Google Play Store (com.bomapay.app)."
+      "Concurrent Go Payment Engine: Orchestrates Safaricom M-Pesa Daraja STK Push triggers, asynchronous webhook callbacks, and idempotent double-entry ledgers.",
+      "Native Kotlin & Compose Client: Built with Coroutines, Flow, and Room DB for responsive 60fps UI and offline-cached payment histories.",
+      "Live Production Distribution: Shipped and maintained on Google Play (com.bomapay.app) with real-time roommate utility splitting and verified digital receipts."
     ],
     caseStudy: {
-      title: "BomaPay: Full-Stack Micro-Installment Rent Platform Powered by Go & Native Android",
+      title: "BomaPay: Micro-Installment Rent Platform Powered by Go & Native Kotlin",
       image: bomaImage,
-      challenge: "In Kenya's dynamic gig and urban economy, tenants rarely receive lump-sum income that lines up neatly with rigid month-end rent deadlines. Forcing lump-sum payments leads to cash-flow anxiety, defaults, and awkward landlord disputes. Furthermore, when tenants attempted to pay rent 'in bits' via standard Paybill numbers, there was zero transaction feasibility—manual bookkeeping caused lost payments, miscalculated balances, and endless reconciliation chaos.",
-      solution: "Architected and shipped an end-to-end system: a high-concurrency backend written in Go and a modern native Android client in Kotlin and Jetpack Compose. The Go backend interfaces directly with Safaricom's M-Pesa Daraja API, ensuring transaction idempotency, cryptographic callback signature verification, and sub-millisecond payment dispatch. The Kotlin client visualizes financial feasibility in real time, backed by Room DB for offline-first resilience.",
+      challenge:
+        "In Kenya's gig and urban economy, tenants rarely receive lump-sum income aligned with month-end rent deadlines. Paying rent 'in bits' via raw Paybill numbers offered zero transaction visibility—manual bookkeeping led to lost payments, miscalculated balances, and reconciliation disputes.",
+      solution:
+        "Architected an end-to-end platform combining a concurrent Go backend with a native Kotlin & Jetpack Compose Android app. The Go service handles M-Pesa Daraja STK Push initiation, cryptographic callback validation, and idempotency keys so retried webhooks never double-credit balances. On mobile, Room DB caches verified ledger progress for instant offline visibility.",
+      architecture: {
+        caption: "End-to-end payment dispatch, webhook verification, and offline-first client sync",
+        steps: [
+          {
+            layer: "Mobile Client",
+            title: "Kotlin & Jetpack Compose",
+            detail: "Room DB offline cache, Flow state streams, instant STK Push initiation & receipt rendering."
+          },
+          {
+            layer: "API Layer",
+            title: "REST / TLS Gateway",
+            detail: "JWT auth, request idempotency keys, and structured validation for micro-installment intents."
+          },
+          {
+            layer: "Backend Service",
+            title: "Go Concurrency Engine",
+            detail: "Goroutine workers processing Safaricom Daraja STK Push requests & asynchronous webhook callbacks."
+          },
+          {
+            layer: "Persistence",
+            title: "PostgreSQL Ledger",
+            detail: "ACID transactional ledger rows guaranteeing zero duplicate credits and real-time landlord/tenant balance views."
+          }
+        ]
+      },
       results: [
-        "Enabled true financial flexibility by allowing tenants to pay rent in daily/weekly micro-installments without manual calculation friction.",
-        "Engineered reliable Go backend handling concurrent M-Pesa STK callbacks with zero duplicate transaction processing.",
-        "Delivered 100% transaction feasibility and visibility: both tenant and property manager see verified, real-time balance updates on every STK push callback.",
-        "Shipped to the Google Play Store (com.bomapay.app) adhering to strict Play Console security, data safety, and target SDK guidelines."
+        "Enabled tenants to pay rent in daily/weekly micro-installments with zero manual reconciliation friction.",
+        "Handled concurrent M-Pesa STK Push callbacks in Go with zero duplicate ledger entries via strict idempotency.",
+        "Delivered real-time balance visibility to both tenants and property managers upon every verified callback.",
+        "Published to Google Play (com.bomapay.app) meeting Play Console security, data safety, and target SDK standards."
       ],
-      techStack: ["Go", "Kotlin", "Jetpack Compose", "M-Pesa Daraja STK Push", "Goroutines & Channels", "Room DB", "Google Play Console"]
-    }
-  },
-  {
-    title: "SpotX UI Engine",
-    description: "Modern onboarding tours SDK for Jetpack Compose, officially published on Maven Central (io.github.harry-kuria:spotx). Spotlight any composable with elegant, Material 3-styled overlays—built the Compose way: declarative, fast, and a joy to use.",
-    tags: ["Kotlin", "Jetpack Compose", "Maven Central", "SDK", "Material 3"],
-    link: "https://harry-kuria.github.io/SpotX/",
-    mavenCentral: "https://central.sonatype.com/artifact/io.github.harry-kuria/spotx",
-    details: [
-      "Published to Maven Central (io.github.harry-kuria:spotx): Globally distributed with strict Sonatype OSSRH GPG signing and POM metadata compliance.",
-      "4-Line Integration: Simple Gradle implementation allowing Android developers worldwide to add onboarding spotlights in minutes.",
-      "Kotlin-First & Compose-Native: Declarative architecture with zero legacy Android View baggage.",
-      "Customizable Material 3 Overlays: Dynamic target highlighting, custom scrims, shapes, and smooth animated transitions."
-    ],
-    video: "https://youtube.com/shorts/A54Ixhb-FgU?feature=share",
-    thumbnail: "https://i.ytimg.com/vi/A54Ixhb-FgU/hqdefault.jpg",
-    caseStudy: {
-      title: "SpotX: The 4-Line Solution to Onboarding Tours in Jetpack Compose",
-      challenge: "Implementing user onboarding tours in Jetpack Compose was repetitive and error-prone. Developers had to write custom `Canvas` overlays and calculate coordinates manually for every single screen, leading to spaghetti code and inconsistent UI designs across the app.",
-      solution: "Built SpotX, a declarative SDK that abstracts the complexity of target highlighting. It uses a Fluent API pattern, allowing developers to add a beautiful, Material 3-styled spotlight to any Composable with just 4 lines of code. Shipped directly to Maven Central so any Android team can integrate it via standard Gradle dependencies.",
-      results: [
-        "Published and verified on Maven Central under the verified namespace io.github.harry-kuria.",
-        "Reduced onboarding implementation time by 90% (from hours to minutes).",
-        "Eliminated 100% of manual coordinate and canvas math.",
-        "Adopted by multiple production apps and open-source Android projects."
-      ],
-      techStack: ["Kotlin", "Jetpack Compose", "Maven Central", "Sonatype OSSRH", "Gradle", "GPG Signing"]
-    }
-  },
-  {
-    title: "Clinix Plus",
-    description: "Comprehensive healthcare management platform with secure medical data storage and scalable REST APIs built in Go.",
-    tags: ["Go", "React JS", "REST API", "PostgreSQL", "Healthcare"],
-    link: "https://clinix-plus.com",
-    details: [
-      "Architected secure, HIPAA-compliant medical data storage systems.",
-      "Optimized database queries achieving millisecond response times.",
-      "Scalable backend infrastructure handling high-volume healthcare operations."
-    ],
-    caseStudy: {
-      title: "Why we built Clinix Plus",
-      challenge: "Medical practices were drowning in operational chaos caused by disjointed manual tools. Patient data was fragmented across paper records and spreadsheets, leading to revenue leakage, lack of access control, and dangerous delays in patient history retrieval.",
-      solution: "Built 'Clinix Plus', a comprehensive Hospital Management System (HMS) that centralizes the entire patient journey—from triage to billing. Implemented strict Role-Based Access Control (RBAC) to ensure data privacy (e.g., receptionists cannot view medical notes). Integrated M-Pesa for automated financial tracking to stop revenue leakage.",
-      results: [
-        "Digitized the entire workflow: Registration → Triage → Consultation → Pharmacy → Billing.",
-        "Eliminated unauthorized data access via granular RBAC guards.",
-        "Reduced revenue leakage by 100% through automated M-Pesa integration."
+      techStack: [
+        "Go (Golang)",
+        "Goroutines & Channels",
+        "Kotlin",
+        "Jetpack Compose",
+        "Room DB",
+        "M-Pesa Daraja STK Push",
+        "PostgreSQL"
       ]
     }
   },
   {
-    title: "MediSlot",
-    description: "Modern healthcare scheduling and facility reservation engine designed to eliminate slot contention across medical practices. Built from the ground up with a reactive Jetpack Compose mobile client and a high-throughput Go backend for real-time calendar synchronization.",
-    tags: ["Go", "Kotlin", "Jetpack Compose", "Healthcare", "REST API", "Concurrency", "Calendar Sync"],
+    title: "FlutCheck",
+    platform: "GitHub Marketplace Action · Flutter & Native Kotlin CI",
+    categories: ["flutter", "kotlin"],
+    description:
+      "Built and maintained by me under Tacit Works (my independent R&D & developer-tooling lab) and published on the GitHub Marketplace. FlutCheck is a headless CI/CD integration smoke tester that validates native Android .aar artifacts inside isolated Flutter build environments to catch KGP, AndroidX, and D8 desugaring collisions before release.",
+    tags: ["Flutter", "Kotlin", "GitHub Actions", "Gradle", "Android AAR", "CI/CD"],
+    link: "https://github.com/marketplace/actions/flutcheck",
+    github: "https://github.com/harry-kuria/FlutCheck",
+    marketplace: "https://github.com/marketplace/actions/flutcheck",
     details: [
-      "Multi-Entity Reservation Engine: Orchestrates patient appointments, doctor availability rosters, and clinical facility/room allocations seamlessly.",
-      "Concurrency & Zero-Contention Scheduling: Built with optimistic locking in Go to eliminate double-booking race conditions during high-demand booking windows.",
-      "Modern Jetpack Compose UI: Declarative, fluid scheduling UI with dynamic calendar pickers and instant confirmation feedback.",
-      "Real-Time Slot Synchronization: Asynchronous state management ensuring practitioners and clinics stay synchronized on slot adjustments."
+      "Shift-Left Cross-Platform QA: Catches Kotlin Gradle Plugin (KGP) rules, AndroidX mappings, and D8 desugaring mismatches inside CI long before client Flutter teams hit build failures.",
+      "Automated Gradle Surgery: Spins up a sterile headless Flutter Android harness, injects local flatDir repositories, and wires native .aar binaries directly into Flutter's generated Gradle tree.",
+      "Multi-Channel Matrix Testing: Supports testing native Android SDKs simultaneously against Flutter stable and beta channels via a single GitHub Composite Action step."
     ],
-    video: "https://youtube.com/shorts/9sSQPnJcLeE?feature=share",
     caseStudy: {
-      title: "MediSlot: High-Concurrency Healthcare & Facility Scheduling Engine",
-      challenge: "Legacy healthcare scheduling tools suffer from severe architectural fragmentation: disconnected paper logs, monolithic backends, and clunky user interfaces that frequently result in double-booking consultation rooms and lost doctor slots. When multiple patients and practitioners attempt to schedule appointments simultaneously, race conditions often lead to administrative conflicts, patient wait times, and underutilized clinic facilities.",
-      solution: "Engineered MediSlot as an independent, greenfield full-stack platform. Built a high-performance Go REST backend featuring transaction-level slot locking to guarantee zero booking overlap. Designed a reactive native Android client in Kotlin and Jetpack Compose featuring custom calendar matrices, dynamic slot availability states, and instant push notifications.",
+      title: "FlutCheck: Automated Native Android AAR Validation Against Headless Flutter Builds",
+      challenge:
+        "A native Android Archive (.aar) that compiles cleanly in Android Studio can still crash or fail Gradle sync when dropped into a Flutter app—because Flutter injects its own opinionated Gradle wrappers, Kotlin Gradle Plugin (KGP) rules, and strict AndroidX version mappings. Waiting for downstream Flutter teams to report compilation regressions is slow and reactive.",
+      solution:
+        "Built and published FlutCheck on the GitHub Marketplace under Tacit Works as a lightweight GitHub Composite Action. On every push or pull request, FlutCheck provisions a sterile headless Flutter Android harness, maps the newly compiled .aar binary, programmatically patches Flutter's internal build.gradle with flatDir and implementation bindings, and runs a full debug APK compile check across Flutter stable/beta matrices.",
+      architecture: {
+        caption: "4-stage headless CI pipeline validating native Kotlin/Android AAR artifacts inside Flutter",
+        steps: [
+          {
+            layer: "Native Build",
+            title: "Compile Android .aar",
+            detail: "Gradle assembles the native Kotlin/Android SDK binary (:sdk:assembleRelease) inside CI."
+          },
+          {
+            layer: "Headless Harness",
+            title: "Sterile Flutter Sandbox",
+            detail: "Provisions a pristine, Android-isolated Flutter project (headless_harness) decoupled from host config."
+          },
+          {
+            layer: "Gradle Surgery",
+            title: "Automated Injection",
+            detail: "Copies the .aar artifact and injects flatDir repositories plus binary dependencies into Flutter's Gradle tree."
+          },
+          {
+            layer: "Compile Gate",
+            title: "flutter build apk",
+            detail: "Executes compile-time verification across stable/beta matrices to block KGP metadata or D8 collisions."
+          }
+        ]
+      },
       results: [
-        "Eliminated double-booking race conditions across shared consultation rooms and medical practitioner calendars.",
-        "Built clean-room multi-tier booking model supporting patients, practitioners, and medical facility operators.",
-        "Engineered ultra-responsive Go backend maintaining sub-50ms query response times under high booking contention.",
-        "Crafted modern 60fps Jetpack Compose UI with declarative state handling and offline-ready cached schedules."
+        "Published publicly on the GitHub Marketplace for native Android SDK authors targeting Flutter consumers.",
+        "Eliminates reactive bug reports by surfacing KGP metadata clashes, AndroidX conflicts, and D8 desugaring failures on every pull request.",
+        "Supports multi-channel CI matrices (Flutter stable & beta) to detect breaking upstream Flutter toolchain changes early."
       ],
-      techStack: ["Go", "Kotlin", "Jetpack Compose", "REST APIs", "Goroutines", "Concurrency Control", "Material 3"]
+      techStack: [
+        "Flutter Toolchain",
+        "Kotlin & Android AAR",
+        "GitHub Composite Actions",
+        "Gradle Automation",
+        "D8 / AndroidX",
+        "CI/CD Matrix Testing"
+      ]
+    }
+  },
+  {
+    title: "SpotX UI Engine",
+    platform: "Open-Source Android SDK · Published on Maven Central",
+    categories: ["kotlin"],
+    description:
+      "Declarative onboarding tours SDK for Jetpack Compose published on Maven Central (io.github.harry-kuria:spotx). Highlights any composable with animated Material 3 overlays in 4 lines of Kotlin.",
+    tags: ["Kotlin", "Jetpack Compose", "Maven Central", "SDK Architecture", "Material 3"],
+    link: "https://harry-kuria.github.io/SpotX/",
+    github: "https://github.com/harry-kuria/SpotX",
+    mavenCentral: "https://central.sonatype.com/artifact/io.github.harry-kuria/spotx",
+    details: [
+      "Maven Central Artifact (io.github.harry-kuria:spotx): Distributed globally via Sonatype OSSRH with GPG signing and strict POM compliance.",
+      "4-Line Declarative API: Abstracts layout coordinate bounds and custom Canvas cutout math behind a clean Compose Modifier API.",
+      "Zero Legacy View Dependencies: Built purely on Kotlin, Compose Canvas, and Material 3 motion specs."
+    ],
+    video: "https://youtube.com/shorts/A54Ixhb-FgU?feature=share",
+    thumbnail: "https://i.ytimg.com/vi/A54Ixhb-FgU/hqdefault.jpg",
+    caseStudy: {
+      title: "SpotX: A 4-Line Declarative Onboarding SDK for Jetpack Compose",
+      challenge:
+        "Building interactive onboarding spotlights in Jetpack Compose forced teams to hand-roll coordinate tracking and Canvas cutouts on every screen, resulting in brittle geometry bugs across screen sizes and inconsistent overlays.",
+      solution:
+        "Designed SpotX as a lightweight Compose-native library using `onGloballyPositioned` bounds registries and a Fluent DSL. Packaged and automated publishing to Maven Central with GPG artifact signing and documentation via GitHub Pages.",
+      architecture: {
+        caption: "Declarative Compose modifier pipeline from target measurement to GPU-accelerated overlay",
+        steps: [
+          {
+            layer: "Host UI",
+            title: "Modifier.spotXTarget()",
+            detail: "Any composable registers its key and live window bounds via Compose layout coordinates."
+          },
+          {
+            layer: "State Controller",
+            title: "SpotXState Machine",
+            detail: "Tracks active step index, dismissal gestures, and animated transition geometry across screens."
+          },
+          {
+            layer: "Renderer",
+            title: "Compose Canvas Cutout",
+            detail: "Draws hardware-accelerated scrims, custom spotlight shapes, and adaptive Material 3 tooltip placement."
+          },
+          {
+            layer: "Distribution",
+            title: "Maven Central & Gradle",
+            detail: "Signed AAR artifact published under io.github.harry-kuria:spotx for single-line team adoption."
+          }
+        ]
+      },
+      results: [
+        "Published and verified on Maven Central under namespace io.github.harry-kuria.",
+        "Cut onboarding tour implementation time from hours of custom Canvas code to under 5 minutes.",
+        "Eliminated manual coordinate math across portrait, landscape, and foldable displays.",
+        "Adopted across production Android apps and open-source Compose projects."
+      ],
+      techStack: ["Kotlin", "Jetpack Compose", "Canvas API", "Maven Central", "Gradle", "GPG Signing"]
     }
   },
   {
     title: "Veritalk",
-    description: "Production-grade social interaction platform with real-time features.",
-    tags: ["Flutter", "Firebase", "Android SDK", "REST"],
+    platform: "Flutter (Android & iOS) · Cross-Platform Mobile",
+    categories: ["flutter"],
+    description:
+      "Cross-platform real-time social messaging application engineered with Flutter & Dart for Android and iOS, featuring reactive state management, native platform integrations, and low-memory optimization for budget devices.",
+    tags: ["Flutter", "Dart", "Android & iOS", "Platform Channels", "Firebase", "REST API"],
     link: "https://veritalk.en.uptodown.com/android",
     details: [
-      "Supports thousands of concurrent active users.",
-      "Optimized for high performance on budget devices."
-    ]
+      "Unified Android & iOS Codebase: Built adaptive Material & Cupertino UI components in Flutter targeting 60fps scrolling on both platforms.",
+      "Native Platform Bridge: Integrated Android/iOS native capabilities (push notifications, media handling, background lifecycle) cleanly via Platform Channels.",
+      "Low-End Device Tuning: Engineered aggressive image caching, list virtualization, and lean widget rebuilds supporting thousands of concurrent users."
+    ],
+    caseStudy: {
+      title: "Veritalk: High-Concurrency Cross-Platform Social App Built with Flutter",
+      challenge:
+        "Shipping a real-time social feed and messaging experience to both Android and iOS users—many on budget 2GB-RAM handsets and spotty mobile data—required native-feeling responsiveness without maintaining two separate client codebases.",
+      solution:
+        "Built Veritalk with Flutter and Dart using a single shared domain and presentation architecture paired with native Android/iOS Platform Channels for notifications and media pipelines. Tuned widget tree granularity, pagination windows, and offline cache hydration so chat threads open instantaneously.",
+      architecture: {
+        caption: "Single Flutter codebase targeting Android & iOS with native platform bridges",
+        steps: [
+          {
+            layer: "UI Layer",
+            title: "Flutter (Android & iOS)",
+            detail: "Adaptive Material & Cupertino widgets with virtualized feed rendering at consistent 60fps."
+          },
+          {
+            layer: "State & Cache",
+            title: "Reactive Streams & Local Cache",
+            detail: "Decoupled state management with local persistence for instant cold-start thread hydration."
+          },
+          {
+            layer: "Native Bridge",
+            title: "Platform Channels (Kotlin / Swift)",
+            detail: "Direct bridge to OS push notifications (FCM/APNs), background sync, and native media compression."
+          },
+          {
+            layer: "Real-Time Sync",
+            title: "Firebase & REST Services",
+            detail: "Event-driven presence, real-time message delivery, and paginated media APIs."
+          }
+        ]
+      },
+      results: [
+        "Shipped a unified Flutter codebase supporting Android and iOS parity while halving mobile feature delivery effort.",
+        "Sustained smooth 60fps feed and chat scrolling across entry-level Android devices and iOS handsets.",
+        "Supported thousands of concurrent active users with real-time messaging and resilient offline message queuing."
+      ],
+      techStack: ["Flutter", "Dart", "Android SDK", "iOS / Cupertino", "Platform Channels", "Firebase", "REST APIs"]
+    }
+  },
+  {
+    title: "MediSlot",
+    platform: "Go Concurrency Backend · Kotlin Compose Client",
+    categories: ["go", "kotlin"],
+    description:
+      "Greenfield healthcare scheduling and facility reservation engine eliminating double-booking race conditions via optimistic locking in Go, paired with a reactive Jetpack Compose calendar client.",
+    tags: ["Go", "Kotlin", "Jetpack Compose", "Concurrency", "Optimistic Locking", "REST API"],
+    details: [
+      "Zero-Contention Go Scheduler: Transaction-level optimistic locking prevents double-booked rooms and practitioner slots under concurrent demand.",
+      "Sub-50ms Query Latency: Lean Go HTTP handlers and indexed slot windows handle burst clinic booking windows cleanly.",
+      "Reactive Compose Calendar: Custom multi-entity calendar matrix with instant slot availability updates and cached offline schedules."
+    ],
+    video: "https://youtube.com/shorts/9sSQPnJcLeE?feature=share",
+    caseStudy: {
+      title: "MediSlot: Zero-Contention Healthcare Scheduling with Go & Kotlin",
+      challenge:
+        "Clinic scheduling platforms frequently suffer from race conditions when multiple patients and receptionists attempt to reserve the same doctor or consultation room simultaneously, causing double bookings and clinic bottlenecks.",
+      solution:
+        "Engineered a greenfield Go backend utilizing database-backed optimistic locking and atomic slot reservation transactions, paired with a native Kotlin & Jetpack Compose client featuring real-time availability sync and offline schedule caching.",
+      architecture: {
+        caption: "Atomic slot reservation pipeline preventing double-booking under high concurrency",
+        steps: [
+          {
+            layer: "Mobile Client",
+            title: "Jetpack Compose Calendar",
+            detail: "Multi-entity schedule matrix displaying real-time doctor, patient, and consultation room availability."
+          },
+          {
+            layer: "API Service",
+            title: "Go REST Microservice",
+            detail: "Context-aware concurrent handlers enforcing slot window validation and retry-safe reservation endpoints."
+          },
+          {
+            layer: "Concurrency Guard",
+            title: "Optimistic Locking",
+            detail: "Versioned slot rows reject conflicting simultaneous writes cleanly with zero double-bookings."
+          },
+          {
+            layer: "Notifications",
+            title: "Async Event Dispatch",
+            detail: "Goroutine worker pool broadcasts instant confirmation updates to practitioners and patients."
+          }
+        ]
+      },
+      results: [
+        "Eliminated double-booking race conditions across shared consultation rooms and practitioner rosters.",
+        "Maintained sub-50ms API response times during concurrent booking bursts.",
+        "Delivered a 60fps Jetpack Compose scheduling interface with offline-cached daily rosters."
+      ],
+      techStack: ["Go (Golang)", "Goroutines", "Optimistic Locking", "Kotlin", "Jetpack Compose", "REST APIs", "Material 3"]
+    }
+  },
+  {
+    title: "Clinix Plus",
+    platform: "Go Backend · PostgreSQL · React Clinical Portal",
+    categories: ["go"],
+    description:
+      "End-to-end Hospital Management System (HMS) built with high-throughput Go REST APIs, strict Role-Based Access Control (RBAC), and automated M-Pesa billing reconciliation.",
+    tags: ["Go", "PostgreSQL", "RBAC", "REST API", "React", "M-Pesa"],
+    link: "https://clinix-plus.com",
+    details: [
+      "Go Clinical API Core: Digitized the entire hospital flow—Registration, Triage, Consultation, Pharmacy, and Billing—in a single unified platform.",
+      "Granular RBAC Security: Enforced role-scoped middleware in Go so administrative staff cannot access protected clinical notes.",
+      "Automated Financial Reconciliation: M-Pesa billing integration eliminated manual cash-tracking gaps and revenue leakage."
+    ],
+    caseStudy: {
+      title: "Clinix Plus: Digitizing Clinical Operations with Go & Strict RBAC",
+      challenge:
+        "Medical practices relied on fragmented paper records and spreadsheets, creating dangerous delays retrieving patient history, weak privacy boundaries, and billing leakage.",
+      solution:
+        "Built Clinix Plus with a modular Go backend and PostgreSQL data store enforcing strict Role-Based Access Control middleware at every endpoint, paired with automated M-Pesa payment tracking and a responsive React clinical UI.",
+      architecture: {
+        caption: "Role-scoped Go API layer coordinating clinical departments and billing reconciliation",
+        steps: [
+          {
+            layer: "Clinical UI",
+            title: "React & TypeScript Portal",
+            detail: "Role-tailored workspaces for reception, triage nurses, doctors, pharmacists, and billing teams."
+          },
+          {
+            layer: "Auth & Policy",
+            title: "Go RBAC Middleware",
+            detail: "Strict per-route permission enforcement isolating clinical notes from front-desk access."
+          },
+          {
+            layer: "Core Services",
+            title: "Go Modular APIs",
+            detail: "Low-latency REST endpoints managing patient encounters, prescriptions, and M-Pesa webhooks."
+          },
+          {
+            layer: "Data Store",
+            title: "PostgreSQL",
+            detail: "Indexed relational medical records and immutable billing audit logs."
+          }
+        ]
+      },
+      results: [
+        "Digitized the full clinical pipeline: Registration → Triage → Consultation → Pharmacy → Billing.",
+        "Eliminated unauthorized clinical record exposure through strict RBAC middleware.",
+        "Stopped manual billing revenue leakage via automated M-Pesa settlement reconciliation."
+      ],
+      techStack: ["Go (Golang)", "PostgreSQL", "RBAC Middleware", "REST APIs", "React", "M-Pesa Integration"]
+    }
   }
 ];
 

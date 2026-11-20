@@ -5,21 +5,14 @@ export interface Experience {
   period: string;
   location: string;
   type: string;
+  stack: string[];
   description: string[];
 }
 
-export interface Project {
+export interface ArchitectureStep {
+  layer: string;
   title: string;
-  description: string;
-  tags: string[];
-  link?: string;
-  playStore?: string;
-  mavenCentral?: string;
-  details: string[];
-  video?: string;
-  thumbnail?: string;
-  image?: string;
-  caseStudy?: CaseStudy;
+  detail: string;
 }
 
 export interface CaseStudy {
@@ -30,10 +23,33 @@ export interface CaseStudy {
   results: string[];
   techStack?: string[];
   image?: string;
+  architecture?: {
+    caption: string;
+    steps: ArchitectureStep[];
+  };
+}
+
+export interface Project {
+  title: string;
+  platform: string;
+  categories: ('flutter' | 'kotlin' | 'go')[];
+  description: string;
+  tags: string[];
+  link?: string;
+  github?: string;
+  playStore?: string;
+  mavenCentral?: string;
+  marketplace?: string;
+  details: string[];
+  video?: string;
+  thumbnail?: string;
+  image?: string;
+  caseStudy?: CaseStudy;
 }
 
 export interface SkillCategory {
   category: string;
+  summary: string;
   skills: string[];
 }
 
