@@ -32,10 +32,11 @@ export interface CaseStudy {
 export interface Project {
   title: string;
   platform: string;
-  categories: ('flutter' | 'kotlin' | 'go')[];
+  categories: ('flutter' | 'kotlin' | 'go' | 'web')[];
   description: string;
   tags: string[];
   link?: string;
+  liveSite?: string;
   github?: string;
   playStore?: string;
   mavenCentral?: string;

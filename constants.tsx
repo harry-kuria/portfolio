@@ -420,11 +420,12 @@ export const PROJECTS: Project[] = [
   {
     title: "Clinix Plus",
     platform: "Go Backend · PostgreSQL · React Clinical Portal",
-    categories: ["go"],
+    categories: ["go", "web"],
     description:
       "End-to-end Hospital Management System (HMS) built with high-throughput Go REST APIs, strict Role-Based Access Control (RBAC), and automated M-Pesa billing reconciliation.",
     tags: ["Go", "PostgreSQL", "RBAC", "REST API", "React", "M-Pesa"],
     link: "https://clinix-plus.com",
+    liveSite: "https://clinix-plus.com",
     details: [
       "Go Clinical API Core: Digitized the entire hospital flow—Registration, Triage, Consultation, Pharmacy, and Billing—in a single unified platform.",
       "Granular RBAC Security: Enforced role-scoped middleware in Go so administrative staff cannot access protected clinical notes.",
@@ -467,6 +468,61 @@ export const PROJECTS: Project[] = [
         "Stopped manual billing revenue leakage via automated M-Pesa settlement reconciliation."
       ],
       techStack: ["Go (Golang)", "PostgreSQL", "RBAC Middleware", "REST APIs", "React", "M-Pesa Integration"]
+    }
+  },
+  {
+    title: "St. Joseph the Worker Mutonya",
+    platform: "Live Community Web Platform · React & TypeScript",
+    categories: ["web"],
+    description:
+      "Production community web platform for St. Joseph the Worker Catholic Church (Mutonya, Ruiru) serving 26 local Jumuiyas with Mass schedules, bilingual prayer resources, and a live KES 10.4M church sanctuary fundraising hub.",
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Schema.org SEO", "Responsive UX"],
+    link: "https://stjosephtheworkermutonya.com/",
+    liveSite: "https://stjosephtheworkermutonya.com/",
+    image: "/assets/aistudio/image_63e9a736.png",
+    details: [
+      "Live Fundraising Experience: Built a countdown & live progress header tracking a KES 10.4M sanctuary build campaign with one-click M-Pesa Paybill copying.",
+      "Community Information Architecture: Organizes 26 Small Christian Communities (Jumuiyas), parish groups (CWA, CMA, Couples for Christ), Mass schedules, notices, and downloadable bilingual prayers.",
+      "Performance & Local SEO: Fast React + Vite bundle featuring Schema.org CatholicChurch JSON-LD structured data, geo-coordinates, and mobile-first accessibility."
+    ],
+    caseStudy: {
+      title: "St. Joseph the Worker Mutonya: Digital Hub & Fundraising Platform",
+      image: "/assets/aistudio/image_63e9a736.png",
+      challenge:
+        "A rapidly growing parish spanning 26 Small Christian Communities relied on Sunday bulletin announcements and scattered WhatsApp messages to share Mass schedules, prayers, and updates for a KES 10.4M church construction drive—making it hard for parishioners and diaspora supporters to track progress or contribute easily.",
+      solution:
+        "Designed and shipped a fast, mobile-first React & TypeScript web platform under a custom domain. Placed an unobtrusive live countdown and fundraising progress bar at the top with one-click M-Pesa Paybill copying, paired with dedicated sections for Schedules, Bilingual Prayers, Notices, Parish Life, and Giving—backed by Schema.org JSON-LD local discovery metadata.",
+      architecture: {
+        caption: "Mobile-first React SPA optimized for fast loading, local search discovery, and effortless giving",
+        steps: [
+          {
+            layer: "Visual Experience",
+            title: "Responsive Editorial UI",
+            detail: "High-contrast navy & gold design system tailored for clarity across mobile handsets and desktop."
+          },
+          {
+            layer: "Fundraising UX",
+            title: "Campaign & Paybill Flow",
+            detail: "Live countdown banner, KES 10.4M progress indicator, and one-tap M-Pesa Paybill copy for frictionless giving."
+          },
+          {
+            layer: "Community Hub",
+            title: "26 Jumuiyas & Prayers",
+            detail: "Structured navigation for Mass schedules, parish notices, ministry groups, and bilingual prayer resources."
+          },
+          {
+            layer: "Discovery & Delivery",
+            title: "Vite Build & JSON-LD SEO",
+            detail: "Lightweight Vite production bundle with Schema.org CatholicChurch metadata and geo-indexed Mass hours."
+          }
+        ]
+      },
+      results: [
+        "Launched a live, custom-domain digital presence serving 26 community groups and parish ministries.",
+        "Streamlined fundraising visibility and M-Pesa Paybill contributions ahead of the KES 10.4M sanctuary drive.",
+        "Engineered sub-second mobile page loads with Schema.org local search indexing for Ruiru & Nairobi."
+      ],
+      techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Schema.org JSON-LD", "OpenGraph", "Mobile-First UX"]
     }
   }
 ];

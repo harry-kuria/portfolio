@@ -12,11 +12,12 @@ import {
   Package,
   Github,
   Layers,
+  Globe,
 } from 'lucide-react';
 import { CaseStudy } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 
-type FilterType = 'all' | 'flutter' | 'kotlin' | 'go';
+type FilterType = 'all' | 'flutter' | 'kotlin' | 'go' | 'web';
 
 const FLUID_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -25,6 +26,7 @@ const FILTER_OPTIONS: { id: FilterType; label: string }[] = [
   { id: 'flutter', label: 'Flutter (iOS & Android)' },
   { id: 'kotlin', label: 'Kotlin & Android' },
   { id: 'go', label: 'Go Backend' },
+  { id: 'web', label: 'Web' },
 ];
 
 export const Projects: React.FC = () => {
@@ -166,8 +168,10 @@ export const Projects: React.FC = () => {
                       <span className="text-purple-700">
                         {project.categories.includes('flutter') || project.categories.includes('kotlin') ? (
                           <Smartphone className="w-4 h-4" />
-                        ) : (
+                        ) : project.categories.includes('go') ? (
                           <Server className="w-4 h-4" />
+                        ) : (
+                          <Globe className="w-4 h-4" />
                         )}
                       </span>
                       <span>{project.platform}</span>
@@ -353,6 +357,19 @@ export const Projects: React.FC = () => {
                         >
                           <Package className="w-4 h-4" />
                           <span>Maven Central</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+
+                      {project.liveSite && (
+                        <a
+                          href={project.liveSite}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-sm whitespace-nowrap"
+                        >
+                          <Globe className="w-4 h-4" />
+                          <span>Visit Live Site</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       )}

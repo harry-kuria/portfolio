@@ -86,27 +86,24 @@ export const Hero: React.FC = () => {
               <span className="text-slate-700">Open to Mobile &amp; Go Roles</span>
             </p>
 
-            {/* MAIN HEADLINE */}
-            <h1 className="text-[36px] sm:text-[46px] md:text-[52px] lg:text-[58px] font-black text-slate-950 leading-[1.08] tracking-[-0.035em] mb-5 font-sans text-balance">
-              Engineering{' '}
+            {/* PRIMARY ACCESSIBLE HEADLINE (FOR ALL STAKEHOLDERS) */}
+            <h1 className="text-[36px] sm:text-[46px] md:text-[50px] lg:text-[56px] font-black text-slate-950 leading-[1.08] tracking-[-0.035em] mb-4 font-sans text-balance">
+              Building reliable{' '}
               <span className="hero-highlight-word">
-                <span className="hero-highlight-gradient">Flutter &amp; Kotlin</span>
+                <span className="hero-highlight-gradient">mobile apps</span>
               </span>{' '}
-              apps &amp; resilient{' '}
+              people depend on &amp; servers{' '}
               <span className="hero-highlight-word">
-                <span className="hero-highlight-gradient">Go backends</span>
+                <span className="hero-highlight-gradient">built to scale</span>
               </span>
               .
             </h1>
 
-            {/* STACK SUBHEADLINE */}
-            <div className="text-base sm:text-lg font-bold tracking-tight mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans">
-              <span className="text-[#0284C7]">Android &amp; iOS (Flutter)</span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span className="text-purple-700">Native Kotlin &amp; Compose</span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span className="text-slate-800">High-Concurrency Go</span>
-            </div>
+            {/* SECONDARY TECHNICAL SUB-HEADLINE (FOR TECHNICAL RECRUITERS & ENGINEERING LEADS) */}
+            <p className="text-lg sm:text-xl font-bold text-slate-800 leading-snug tracking-[-0.015em] mb-5 max-w-[600px] font-sans">
+              <span className="text-purple-700">Flutter &amp; Kotlin &amp; Go</span>{' '}
+              <span className="text-slate-600 font-semibold">for Android, iOS, and backend systems.</span>
+            </p>
 
             {/* PROOF-DRIVEN DESCRIPTION */}
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-[600px] font-normal mb-8 font-sans">
