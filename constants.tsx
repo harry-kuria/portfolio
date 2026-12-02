@@ -1,9 +1,8 @@
-// Import local photos from assets directory
-import heroImage from './assets/harry2.jpeg';
-import aboutImage from './assets/harry3.jpeg';
-import originalPhoto from './assets/MOK_0369 (2).JPG';
-import bomaImage from './assets/boma1.png';
-const profileImage = originalPhoto;
+// Import optimized local WebP images from assets directory
+import heroImage from './assets/harry2.webp';
+import aboutImage from './assets/harry3.webp';
+import bomaImage from './assets/boma1.webp';
+import stJosephImage from './assets/stjoseph_preview.webp';
 
 import { Experience, Project, SkillCategory } from './types';
 
@@ -479,7 +478,7 @@ export const PROJECTS: Project[] = [
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Schema.org SEO", "Responsive UX"],
     link: "https://stjosephtheworkermutonya.com/",
     liveSite: "https://stjosephtheworkermutonya.com/",
-    image: "/assets/aistudio/image_63e9a736.png",
+    image: stJosephImage,
     details: [
       "Live Fundraising Experience: Built a countdown & live progress header tracking a KES 10.4M sanctuary build campaign with one-click M-Pesa Paybill copying.",
       "Community Information Architecture: Organizes 26 Small Christian Communities (Jumuiyas), parish groups (CWA, CMA, Couples for Christ), Mass schedules, notices, and downloadable bilingual prayers.",
@@ -487,7 +486,7 @@ export const PROJECTS: Project[] = [
     ],
     caseStudy: {
       title: "St. Joseph the Worker Mutonya: Digital Hub & Fundraising Platform",
-      image: "/assets/aistudio/image_63e9a736.png",
+      image: stJosephImage,
       challenge:
         "A rapidly growing parish spanning 26 Small Christian Communities relied on Sunday bulletin announcements and scattered WhatsApp messages to share Mass schedules, prayers, and updates for a KES 10.4M church construction drive—making it hard for parishioners and diaspora supporters to track progress or contribute easily.",
       solution:
@@ -529,6 +528,5 @@ export const PROJECTS: Project[] = [
 
 export const IMAGES = {
   hero: heroImage,
-  about: aboutImage,
-  profile: profileImage
+  about: aboutImage
 };

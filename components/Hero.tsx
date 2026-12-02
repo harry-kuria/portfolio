@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { ArrowRight, Github, Linkedin, Mail, Check, Package, FileText } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { IMAGES, PERSONAL_INFO } from '../constants';
@@ -9,9 +9,7 @@ import Stats from './Stats';
 const FLUID_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const Hero: React.FC = () => {
-  const [imageLoaded, setImageLoaded] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -28,12 +26,6 @@ export const Hero: React.FC = () => {
     "Hi Harrison,\n\nI came across your portfolio and would like to request a copy of your latest CV for an engineering role we're hiring for.\n\nRole / Company:\n"
   )}`;
 
-  useEffect(() => {
-    if (imgRef.current?.complete) {
-      setImageLoaded(true);
-    }
-  }, []);
-
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PERSONAL_INFO.email);
@@ -49,20 +41,20 @@ export const Hero: React.FC = () => {
       ref={sectionRef}
       className="relative pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden bg-white"
     >
-      {/* Subtle atmospheric lavender ambient light */}
+      {/* Lightweight atmospheric lavender ambient light (zero CSS blur filter cost) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
         <div
-          className="absolute top-[-5%] right-[-5%] w-[60vw] h-[60vw] max-w-[820px] max-h-[820px] rounded-full blur-[140px] opacity-35"
+          className="absolute top-[-12%] right-[-8%] w-[68vw] h-[68vw] max-w-[920px] max-h-[920px] rounded-full opacity-55"
           style={{
             background:
-              'radial-gradient(circle at 60% 40%, rgba(233, 213, 255, 0.70) 0%, rgba(216, 180, 254, 0.30) 45%, transparent 75%)',
+              'radial-gradient(circle at 55% 45%, rgba(233, 213, 255, 0.45) 0%, rgba(216, 180, 254, 0.16) 42%, transparent 72%)',
           }}
         />
         <div
-          className="absolute top-[20%] left-[-10%] w-[40vw] h-[40vw] max-w-[520px] max-h-[520px] rounded-full blur-[140px] opacity-25"
+          className="absolute top-[18%] left-[-12%] w-[46vw] h-[46vw] max-w-[600px] max-h-[600px] rounded-full opacity-45"
           style={{
             background:
-              'radial-gradient(circle, rgba(243, 232, 255, 0.75) 0%, rgba(233, 213, 255, 0.35) 50%, transparent 80%)',
+              'radial-gradient(circle, rgba(243, 232, 255, 0.50) 0%, rgba(233, 213, 255, 0.16) 45%, transparent 74%)',
           }}
         />
       </div>
@@ -194,13 +186,13 @@ export const Hero: React.FC = () => {
             className="lg:col-span-5 relative flex flex-col items-center lg:items-end"
           >
             <div className="relative w-full max-w-[420px] sm:max-w-[460px] lg:max-w-[480px] flex justify-center items-end">
-              {/* Soft lavender radial glow behind portrait */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] -z-10 pointer-events-none">
+              {/* Soft lavender radial glow behind portrait (zero CSS blur filter cost) */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[155%] h-[155%] -z-10 pointer-events-none">
                 <div
-                  className="w-full h-full rounded-full blur-[90px] opacity-70"
+                  className="w-full h-full rounded-full"
                   style={{
                     background:
-                      'radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.22) 0%, rgba(196, 181, 253, 0.14) 38%, rgba(255, 255, 255, 0) 72%)',
+                      'radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.16) 0%, rgba(196, 181, 253, 0.09) 38%, rgba(255, 255, 255, 0) 68%)',
                   }}
                 />
               </div>
@@ -216,17 +208,15 @@ export const Hero: React.FC = () => {
                 className="relative z-10 w-full overflow-hidden bg-[#FAF9FF] will-change-transform"
               >
                 <img
-                  ref={imgRef}
                   src={IMAGES.hero}
                   alt="Harrison Thiong'o Kuria — Mobile and Go Backend Engineer"
+                  width={800}
+                  height={1000}
                   referrerPolicy="no-referrer"
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  onLoad={() => setImageLoaded(true)}
-                  className={`w-full h-[420px] sm:h-[470px] lg:h-[520px] object-cover object-[center_top] select-none hover:scale-[1.015] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    imageLoaded ? 'opacity-100' : 'opacity-0'
-                  }`}
+                  className="w-full h-[420px] sm:h-[470px] lg:h-[520px] object-cover object-[center_top] select-none hover:scale-[1.015] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/35 via-slate-950/10 to-transparent pointer-events-none" />
               </motion.div>

@@ -1,3 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 /* Portfolio Design System & Typography Styles */
 
 :root {
@@ -25,12 +32,19 @@ html {
 body {
   background-color: var(--bg-primary);
   color: var(--text-navy);
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
 a, button {
   transition-timing-function: var(--ease-fluid);
+}
+
+.font-lemonmilk {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 /* Clean High-Contrast Editorial Accent Typography */
@@ -52,23 +66,22 @@ a, button {
   box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.15), 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
-
 /* Smooth Atmospheric Floating Animations */
 @keyframes soft-float {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translate3d(0, -8px, 0);
   }
 }
 
 @keyframes soft-float-delayed {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(8px);
+    transform: translate3d(0, 8px, 0);
   }
 }
 
