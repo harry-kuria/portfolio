@@ -33,77 +33,9 @@ a, button {
   transition-timing-function: var(--ease-fluid);
 }
 
-/* Hero Headline Highlight Words - Crisp Premium Glass Typography */
-.hero-highlight-word {
-  display: inline-block;
-  position: relative;
-  overflow: visible;
-  filter: drop-shadow(0 4px 8px rgba(124, 58, 237, 0.16));
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.hero-highlight-word:hover {
-  transform: translateY(-1px);
-  filter: drop-shadow(0 4px 10px rgba(124, 58, 237, 0.22));
-}
-
-.hero-highlight-gradient {
-  /* Crisp glass reflection: subtle white/lavender highlight at top -> lavender -> purple/violet */
-  background: linear-gradient(
-    180deg,
-    #F8F3FF 0%,
-    #D8B4FE 20%,
-    #A855F7 60%,
-    #7C3AED 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-  overflow: visible;
-  padding: 0.02em 0.05em 0.22em 0.02em;
-  margin-bottom: -0.22em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-.text-glass-purple {
-  display: inline-block;
-  position: relative;
-  background: linear-gradient(
-    180deg,
-    #F8F3FF 0%,
-    #D8B4FE 20%,
-    #A855F7 60%,
-    #7C3AED 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 8px rgba(124, 58, 237, 0.16));
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.text-glass-purple:hover {
-  transform: translateY(-1px);
-  filter: drop-shadow(0 4px 10px rgba(124, 58, 237, 0.22));
-}
-
-@keyframes shimmer-purple {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* Linear Purple-Violet Gradient for Text */
-.text-purple-gradient {
-  background: linear-gradient(90deg, #8B5CF6 0%, #A855F7 50%, #C084FC 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Clean High-Contrast Editorial Accent Typography */
+.text-purple-accent {
+  color: #6D28D9;
 }
 
 /* Light Glassmorphic Container */

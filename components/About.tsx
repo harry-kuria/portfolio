@@ -54,7 +54,7 @@ export const About: React.FC = () => {
 
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-950 leading-[1.1] tracking-[-0.03em] mb-6 text-balance">
               Bridging cross-platform mobile UX with{' '}
-              <span className="hero-highlight-gradient">systems-grade Go backends</span>.
+              <span className="text-violet-700">systems-grade Go backends</span>.
             </h2>
 
             <div className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 space-y-4 max-w-[640px]">

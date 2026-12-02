@@ -86,23 +86,15 @@ export const Hero: React.FC = () => {
               <span className="text-slate-700">Open to Mobile &amp; Go Roles</span>
             </p>
 
-            {/* PRIMARY ACCESSIBLE HEADLINE (FOR ALL STAKEHOLDERS) */}
+            {/* PRIMARY HUMAN-CENTRIC HEADLINE */}
             <h1 className="text-[36px] sm:text-[46px] md:text-[50px] lg:text-[56px] font-black text-slate-950 leading-[1.08] tracking-[-0.035em] mb-4 font-sans text-balance">
-              Building reliable{' '}
-              <span className="hero-highlight-word">
-                <span className="hero-highlight-gradient">mobile apps</span>
-              </span>{' '}
-              people depend on &amp; servers{' '}
-              <span className="hero-highlight-word">
-                <span className="hero-highlight-gradient">built to scale</span>
-              </span>
-              .
+              Building <span className="text-violet-700">dependable apps</span> that people actually enjoy using.
             </h1>
 
-            {/* SECONDARY TECHNICAL SUB-HEADLINE (FOR TECHNICAL RECRUITERS & ENGINEERING LEADS) */}
-            <p className="text-lg sm:text-xl font-bold text-slate-800 leading-snug tracking-[-0.015em] mb-5 max-w-[600px] font-sans">
-              <span className="text-purple-700">Flutter &amp; Kotlin &amp; Go</span>{' '}
-              <span className="text-slate-600 font-semibold">for Android, iOS, and backend systems.</span>
+            {/* SECONDARY TECHNICAL SUB-HEADLINE */}
+            <p className="text-base sm:text-lg font-semibold text-slate-600 leading-snug tracking-[-0.01em] mb-5 max-w-[600px] font-sans">
+              Expertise in{' '}
+              <span className="text-purple-700 font-bold">Flutter, Kotlin, and Go backends</span>
             </p>
 
             {/* PROOF-DRIVEN DESCRIPTION */}
